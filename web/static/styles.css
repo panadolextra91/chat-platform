@@ -1,0 +1,80 @@
+/* Custom Styles for Go Messenger */
+.message-container {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.message-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.message-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.message-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Smooth transitions */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Message bubble styles */
+.message-bubble {
+    word-wrap: break-word;
+    max-width: 70%;
+}
+
+.message-bubble.own {
+    margin-left: auto;
+}
+
+.message-bubble.other {
+    margin-right: auto;
+}
+
+/* User list styles */
+.user-item {
+    transition: background-color 0.2s;
+}
+
+.user-item:hover {
+    background-color: #f3f4f6;
+}
+
+/* Typing indicator animation */
+.typing-dots::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        content: '.';
+    }
+    40% {
+        content: '..';
+    }
+    60%, 100% {
+        content: '...';
+    }
+}
+

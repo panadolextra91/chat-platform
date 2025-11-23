@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package protocol;
+
+option go_package = "go-messenger/pkg/protocol";
+
+// IdentityService provides token validation and user identity services
+service IdentityService {
+  // ValidateToken validates a JWT token and returns the user identity
+  rpc ValidateToken(TokenRequest) returns (IdentityResponse);
+}
+
+// TokenRequest contains the JWT token to validate
+message TokenRequest {
+  string token = 1;
+}
+
+// IdentityResponse contains the validated user identity information
+message IdentityResponse {
+  string user_id = 1;
+  string username = 2;
+  bool valid = 3;
+  string error = 4;
+}
+
